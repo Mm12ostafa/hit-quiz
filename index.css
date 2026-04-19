@@ -1,0 +1,46 @@
+import React from 'react';
+
+export default function CountdownRing({ remaining, total, size = 100 }) {
+  const radius = (size - 12) / 2;
+  const circumference = 2 * Math.PI * radius;
+  const progress = remaining / total;
+  const dashOffset = circumference * (1 - progress);
+
+  const color = remaining > total * 0.5
+    ? '#00d4ff'
+    : remaining > total * 0.25
+    ? '#ffd700'
+    : '#ff4757';
+
+  return (
+    <div style={{ position: 'relative', width: size, height: size }}>
+      <svg width={size} height={size} style={{ transform: 'rotate(-90deg)' }}>
+        {/* Background circle */}
+        <circle
+          cx={size / 2} cy={size / 2} r={radius}
+          fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="6"
+        />
+        {/* Progress circle */}
+        <circle
+          cx={size / 2} cy={size / 2} r={radius}
+          fill="none"
+          stroke={color}
+          strokeWidth="6"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={dashOffset}
+          style={{ transition: 'stroke-dashoffset 1s linear, stroke 0.3s' }}
+        />
+      </svg>
+      <div style={{
+        position: 'absolute', inset: 0,
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        fontSize: size * 0.32, fontWeight: 800, color,
+        fontFamily: "'JetBrains Mono', monospace",
+        transition: 'color 0.3s',
+      }}>
+        {remaining}
+      </div>
+    </div>
+  );
+}
